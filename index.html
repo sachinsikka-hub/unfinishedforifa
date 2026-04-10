@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Unfinished — Your Evaluation Desk</title>
+<meta name="description" content="Institutional-grade wealth evaluation for your clients. Your brand. Your practice. Powered by The Unfinished.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#0D1B2A; --navy2:#0A1520; --navyC:#0F2238; --navyD:#060E1A;
+  --gold:#B8945F; --goldL:#C9A96E; --goldP:#D8C49A;
+  --cream:#FAF8F4; --warm:#FDFCF9;
+  --tx:#2C3038; --tm:#6B7280; --tf:#9CA3AF; --bd:#E8E3DB;
+  --teal:#2C5F6E; --tealL:#3ABDC8; --tealP:rgba(44,95,110,0.12);
+  --green:#2E6B47; --amber:#B07830; --red:#A84040;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;color:var(--tx);background:white;line-height:1.7;overflow-x:hidden;}
+
+/* ── NAV ── */
+nav{background:var(--navy);padding:0 5%;display:flex;justify-content:space-between;align-items:center;height:62px;position:sticky;top:0;z-index:200;border-bottom:1px solid rgba(58,189,200,0.15);}
+.nav-brand{display:flex;align-items:baseline;gap:7px;}
+.nav-the{font-size:8px;letter-spacing:5px;color:var(--goldP);font-weight:600;}
+.nav-name{font-family:'Cormorant Garamond',serif;font-size:21px;color:white;}
+.nav-tag{font-size:10px;color:var(--tealL);letter-spacing:2px;font-weight:500;border:1px solid rgba(58,189,200,0.3);padding:3px 10px;border-radius:2px;}
+.nav-links{display:flex;gap:28px;align-items:center;}
+.nav-links a{font-size:12px;color:rgba(255,255,255,0.5);cursor:pointer;transition:color 0.2s;}
+.nav-links a:hover{color:var(--tealL);}
+.nav-cta{background:var(--tealL);color:var(--navy);font-size:12px;font-weight:600;padding:8px 20px;border-radius:2px;cursor:pointer;transition:opacity 0.2s;white-space:nowrap;}
+.nav-cta:hover{opacity:0.88;}
+@media(max-width:720px){.nav-links{display:none;}.nav-tag{display:none;}}
+
+/* ── HERO ── */
+.hero{background:var(--navy);min-height:88vh;display:flex;align-items:center;padding:60px 5%;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--tealL),var(--gold));}
+.hero::after{content:'';position:absolute;bottom:0;right:0;width:400px;height:400px;background:radial-gradient(circle,rgba(58,189,200,0.05) 0%,transparent 70%);pointer-events:none;}
+.hero-inner{max-width:900px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.hero-left{}
+.hero-tag{font-size:9px;letter-spacing:5px;color:var(--tealL);font-weight:600;margin-bottom:22px;text-transform:uppercase;}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4.5vw,48px);color:white;line-height:1.1;margin-bottom:8px;font-weight:400;}
+.hero h1 em{color:var(--tealL);font-style:italic;}
+.hero-rule{width:40px;height:2px;background:var(--tealL);margin:24px 0;}
+.hero-sub{font-size:clamp(13px,1.6vw,14px);color:rgba(255,255,255,0.45);max-width:480px;line-height:1.85;margin-bottom:36px;}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-teal{background:var(--tealL);color:var(--navy);font-size:13px;font-weight:600;padding:12px 24px;border-radius:2px;cursor:pointer;transition:opacity 0.2s;display:inline-block;}
+.btn-teal:hover{opacity:0.88;}
+.btn-ghost{background:transparent;color:var(--tealL);font-size:13px;font-weight:600;padding:12px 24px;border-radius:2px;cursor:pointer;border:1px solid rgba(58,189,200,0.35);transition:all 0.2s;display:inline-block;}
+.btn-ghost:hover{background:rgba(58,189,200,0.08);}
+.hero-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;}
+.chip{font-size:10px;color:rgba(255,255,255,0.26);border:1px solid rgba(255,255,255,0.08);padding:4px 11px;border-radius:20px;}
+
+/* ── LIVE DEMO TERMINAL ── */
+.terminal{background:#050D14;border:1px solid rgba(58,189,200,0.2);border-radius:6px;overflow:hidden;font-family:'JetBrains Mono',monospace;}
+.terminal-bar{background:#0A1520;padding:10px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(58,189,200,0.1);}
+.t-dot{width:10px;height:10px;border-radius:50%;}
+.t-dot.red{background:#FF5F57;}
+.t-dot.yellow{background:#FEBC2E;}
+.t-dot.green{background:#28C840;}
+.t-title{font-size:10px;color:rgba(255,255,255,0.3);margin-left:8px;letter-spacing:1px;}
+.terminal-body{padding:18px 20px;font-size:11px;line-height:1.8;min-height:220px;}
+.t-line{display:flex;gap:8px;margin-bottom:2px;}
+.t-prompt{color:var(--tealL);flex-shrink:0;}
+.t-cmd{color:rgba(255,255,255,0.8);}
+.t-out{color:rgba(255,255,255,0.4);}
+.t-ok{color:#28C840;}
+.t-warn{color:#FEBC2E;}
+.t-val{color:var(--goldP);}
+.t-cursor{display:inline-block;width:8px;height:14px;background:var(--tealL);animation:blink 1s step-end infinite;vertical-align:middle;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+.t-line.hidden{display:none;}
+
+/* ── SECTIONS ── */
+.section{padding:76px 5%;}
+.s-cream{background:var(--cream);}
+.s-white{background:white;}
+.s-navy{background:var(--navy);}
+.s-navyC{background:var(--navyC);}
+.inner{max-width:920px;margin:0 auto;}
+.inner-sm{max-width:700px;margin:0 auto;}
+.stag{font-size:9px;letter-spacing:4px;color:var(--tealL);font-weight:600;margin-bottom:12px;text-transform:uppercase;}
+.stag-gold{color:var(--gold);}
+.h2{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,4vw,38px);font-weight:400;line-height:1.2;margin-bottom:16px;}
+.h2-navy{color:var(--navy);}
+.h2-white{color:white;}
+.body-t{font-size:14px;color:var(--tm);line-height:1.85;margin-bottom:16px;max-width:680px;}
+.body-white{color:rgba(255,255,255,0.5);}
+.div-line{border:none;border-top:1px solid var(--bd);margin:32px 0;}
+.div-dark{border-color:rgba(255,255,255,0.07);}
+
+/* ── VALUE PROPS ── */
+.vp-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(255,255,255,0.07);border-radius:3px;overflow:hidden;margin-top:28px;}
+.vp-cell{background:var(--navyC);padding:28px 24px;}
+.vp-icon{font-size:22px;margin-bottom:12px;}
+.vp-title{font-family:'Cormorant Garamond',serif;font-size:17px;color:white;margin-bottom:8px;}
+.vp-body{font-size:12.5px;color:rgba(255,255,255,0.42);line-height:1.7;}
+@media(max-width:700px){.vp-grid{grid-template-columns:1fr;}}
+
+/* ── TWO LAYER ── */
+.layer-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px;}
+.layer-card{border-radius:4px;overflow:hidden;}
+.layer-card.l1{border:1px solid rgba(176,120,48,0.3);background:#100808;}
+.layer-card.l2{border:1px solid rgba(184,148,95,0.3);background:var(--navy);}
+.layer-head{padding:20px 24px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,0.06);}
+.layer-badge{font-size:9px;font-weight:700;letter-spacing:2px;padding:4px 10px;border-radius:20px;}
+.l1 .layer-badge{background:rgba(176,120,48,0.15);color:var(--amber);border:1px solid rgba(176,120,48,0.3);}
+.l2 .layer-badge{background:rgba(184,148,95,0.12);color:var(--goldP);border:1px solid rgba(184,148,95,0.2);}
+.layer-label{font-family:'Cormorant Garamond',serif;font-size:16px;color:white;}
+.layer-body{padding:20px 24px;}
+.layer-item{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.05);}
+.layer-item:last-child{border-bottom:none;}
+.li-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:8px;}
+.l1 .li-dot{background:var(--amber);}
+.l2 .li-dot{background:var(--goldL);}
+.li-text{font-size:12px;color:rgba(255,255,255,0.5);line-height:1.6;}
+.li-text strong{color:rgba(255,255,255,0.8);font-weight:600;}
+.layer-lock{font-size:10px;color:var(--tealL);padding:12px 24px;border-top:1px solid rgba(255,255,255,0.06);letter-spacing:0.5px;}
+@media(max-width:640px){.layer-grid{grid-template-columns:1fr;}}
+
+/* ── HOW IT WORKS STEPS ── */
+.step-nav{display:flex;border:1px solid var(--bd);border-radius:3px;overflow:hidden;margin-bottom:0;}
+.step-tab{flex:1;padding:11px 6px;text-align:center;cursor:pointer;font-size:10px;font-weight:600;letter-spacing:1px;background:white;color:var(--tf);border-right:1px solid var(--bd);transition:all 0.2s;}
+.step-tab:last-child{border-right:none;}
+.step-tab.active{background:var(--navy);color:var(--tealL);}
+.step-panel{display:none;border:1px solid var(--bd);border-top:none;border-radius:0 0 3px 3px;}
+.step-panel.active{display:block;}
+.step-inner{display:grid;grid-template-columns:1fr 2fr;overflow:hidden;}
+.step-left{background:var(--navy);padding:28px 24px;display:flex;flex-direction:column;justify-content:space-between;}
+.step-num{font-size:9px;letter-spacing:3px;color:var(--tealL);font-weight:600;margin-bottom:10px;}
+.step-title{font-family:'Cormorant Garamond',serif;font-size:21px;color:white;margin-bottom:10px;line-height:1.3;}
+.step-desc{font-size:12px;color:rgba(255,255,255,0.42);line-height:1.7;}
+.step-note{font-size:11px;color:var(--tealL);font-style:italic;margin-top:16px;}
+.step-right{background:var(--cream);padding:24px 28px;}
+.step-nav-btns{display:flex;justify-content:space-between;margin-top:10px;padding:0 2px;}
+.s-back{font-size:12px;color:var(--tf);cursor:pointer;}
+.s-next{font-size:12px;font-weight:600;color:var(--tealL);cursor:pointer;display:flex;align-items:center;gap:5px;}
+@media(max-width:640px){.step-inner{grid-template-columns:1fr;}.step-nav{flex-wrap:wrap;}.step-tab{flex:0 0 33.33%;border-bottom:1px solid var(--bd);}}
+
+/* ── DATA PARSING DEMO ── */
+.parse-demo{background:#050D14;border:1px solid rgba(58,189,200,0.15);border-radius:4px;overflow:hidden;}
+.parse-bar{background:#0A1520;padding:8px 14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(58,189,200,0.1);}
+.parse-dots{display:flex;gap:5px;}
+.parse-dot{width:8px;height:8px;border-radius:50%;}
+.parse-body{padding:14px 16px;font-family:'JetBrains Mono',monospace;font-size:10.5px;line-height:1.9;}
+.pl{display:flex;gap:8px;}
+.p-prompt{color:rgba(58,189,200,0.6);flex-shrink:0;}
+.p-key{color:var(--goldP);}
+.p-val{color:#28C840;}
+.p-str{color:rgba(255,255,255,0.6);}
+.p-num{color:#61AFEF;}
+.p-tag{color:var(--tealL);}
+.p-sep{color:rgba(255,255,255,0.2);}
+
+/* ── TOOLKIT ── */
+.toolkit-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.tk-card{background:white;border:1px solid var(--bd);border-radius:3px;padding:14px;}
+.tk-head{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.tk-label{font-size:10px;font-weight:600;letter-spacing:1px;}
+.tk-body{font-size:11.5px;color:var(--tm);line-height:1.6;}
+
+/* ── PIPELINE VISUAL ── */
+.pipeline{display:flex;align-items:center;gap:0;margin:16px 0;overflow-x:auto;}
+.pipe-step{flex:1;min-width:80px;padding:12px 8px;text-align:center;}
+.pipe-step.dark{background:var(--navy);border-radius:3px 0 0 3px;}
+.pipe-step.d2{background:rgba(13,27,42,0.85);}
+.pipe-step.d3{background:rgba(13,27,42,0.7);}
+.pipe-step.d4{background:rgba(13,27,42,0.55);}
+.pipe-step.highlight{background:rgba(44,95,110,0.15);border:1px solid rgba(58,189,200,0.3);border-radius:0 3px 3px 0;}
+.pipe-icon{font-size:18px;margin-bottom:4px;}
+.pipe-label{font-size:9px;font-weight:700;color:var(--tealL);letter-spacing:1px;}
+.pipe-sub{font-size:9px;color:rgba(255,255,255,0.35);margin-top:3px;line-height:1.4;}
+.pipe-arrow{color:var(--tealL);font-size:14px;flex-shrink:0;padding:0 2px;}
+
+/* ── PRICING ── */
+.price-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:28px;}
+.price-card{border-radius:3px;overflow:hidden;border:1px solid var(--bd);}
+.price-card.featured{border-color:var(--tealL);box-shadow:0 0 0 1px var(--tealL);}
+.price-head{padding:20px 22px;border-bottom:1px solid var(--bd);}
+.price-card.featured .price-head{background:var(--navy);}
+.price-tag{font-size:9px;font-weight:600;letter-spacing:2px;color:var(--tealL);margin-bottom:8px;}
+.price-name{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--navy);margin-bottom:4px;}
+.price-card.featured .price-name{color:white;}
+.price-amount{font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--tealL);}
+.price-period{font-size:12px;color:var(--tf);}
+.price-body{padding:18px 22px;}
+.price-item{display:flex;gap:8px;font-size:12px;color:var(--tm);margin-bottom:8px;line-height:1.5;}
+.price-item::before{content:'→';color:var(--tealL);flex-shrink:0;}
+.price-btn{margin-top:16px;background:rgba(44,95,110,0.1);color:var(--tealL);border:1px solid rgba(44,95,110,0.3);font-size:12px;font-weight:600;padding:10px;text-align:center;border-radius:2px;cursor:pointer;transition:all 0.2s;}
+.price-btn:hover{background:var(--tealL);color:var(--navy);}
+.price-card.featured .price-btn{background:var(--tealL);color:var(--navy);}
+@media(max-width:700px){.price-grid{grid-template-columns:1fr;}}
+
+/* ── DEMO CTA ── */
+.demo-band{background:linear-gradient(135deg,var(--navyC) 0%,var(--navy) 100%);border:1px solid rgba(58,189,200,0.2);border-radius:4px;padding:40px 44px;display:flex;align-items:center;justify-content:space-between;gap:32px;margin-top:28px;}
+.demo-copy .stag{margin-bottom:10px;}
+.demo-title{font-family:'Cormorant Garamond',serif;font-size:26px;color:white;margin-bottom:8px;line-height:1.2;}
+.demo-sub{font-size:13px;color:rgba(255,255,255,0.42);max-width:440px;}
+.demo-cta-btn{background:var(--tealL);color:var(--navy);font-size:13px;font-weight:700;padding:14px 28px;border-radius:2px;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:opacity 0.2s;}
+.demo-cta-btn:hover{opacity:0.88;}
+@media(max-width:640px){.demo-band{flex-direction:column;align-items:flex-start;padding:28px;}}
+
+/* ── TEAL STATS ── */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,0.07);margin-top:28px;}
+.stat{background:var(--navyC);padding:22px 20px;}
+.stat-val{font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--tealL);}
+.stat-label{font-size:11px;color:rgba(255,255,255,0.35);margin-top:4px;line-height:1.4;}
+@media(max-width:600px){.stats-row{grid-template-columns:1fr 1fr;}}
+
+/* ── TIER 2/3 SECTION ── */
+.city-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px;}
+.city-card{background:white;border:1px solid var(--bd);border-radius:3px;padding:14px 16px;text-align:center;}
+.city-name{font-size:13px;font-weight:600;color:var(--navy);margin-bottom:2px;}
+.city-tag{font-size:10px;color:var(--tealL);}
+@media(max-width:600px){.city-grid{grid-template-columns:1fr 1fr;}}
+
+/* ── INDEPENDENCE ── */
+.ind-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(255,255,255,0.07);border-radius:3px;overflow:hidden;margin-top:24px;}
+.ind-cell{background:var(--navyC);padding:22px 20px;text-align:center;}
+.ind-icon{font-size:22px;margin-bottom:10px;}
+.ind-title{font-size:12px;font-weight:600;color:white;margin-bottom:6px;}
+.ind-body{font-size:11px;color:rgba(255,255,255,0.4);line-height:1.6;}
+@media(max-width:600px){.ind-row{grid-template-columns:1fr;}}
+
+/* ── FACTOR TAGS ── */
+.ftag{font-size:10px;background:var(--cream);border:1px solid var(--bd);color:var(--tm);padding:3px 9px;border-radius:20px;white-space:nowrap;}
+.facc:hover > div:first-child{background:rgba(250,248,244,0.5);}
+
+/* ── FOOTER ── */
+footer{background:var(--navyD);padding:32px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;border-top:1px solid rgba(58,189,200,0.08);}
+.footer-brand{display:flex;align-items:baseline;gap:6px;}
+.footer-the{font-size:8px;letter-spacing:4px;color:var(--goldP);font-weight:600;}
+.footer-name{font-family:'Cormorant Garamond',serif;font-size:18px;color:white;}
+.footer-links{display:flex;gap:20px;}
+.footer-links a{font-size:11px;color:rgba(255,255,255,0.25);}
+.footer-right{font-size:11px;color:rgba(255,255,255,0.2);}
+
+/* ── MODAL ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(6,14,26,0.88);z-index:1000;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.open{display:flex;}
+.modal{background:white;border-radius:4px;max-width:480px;width:100%;overflow:hidden;}
+.modal-head{background:var(--navy);padding:24px 28px;display:flex;justify-content:space-between;align-items:flex-start;}
+.modal-title{font-family:'Cormorant Garamond',serif;font-size:22px;color:white;}
+.modal-close{color:rgba(255,255,255,0.4);cursor:pointer;font-size:20px;line-height:1;padding:2px 6px;}
+.modal-body{padding:24px 28px;}
+.form-group{margin-bottom:16px;}
+.form-label{font-size:11px;font-weight:600;color:var(--navy);letter-spacing:0.5px;margin-bottom:6px;display:block;}
+.form-input{width:100%;border:1px solid var(--bd);border-radius:2px;padding:10px 12px;font-size:13px;font-family:'DM Sans',sans-serif;color:var(--tx);transition:border-color 0.2s;outline:none;}
+.form-input:focus{border-color:var(--tealL);}
+.form-select{width:100%;border:1px solid var(--bd);border-radius:2px;padding:10px 12px;font-size:13px;font-family:'DM Sans',sans-serif;color:var(--tx);background:white;outline:none;}
+.form-note{font-size:11px;color:var(--tf);margin-top:4px;}
+.form-submit{width:100%;background:var(--tealL);color:var(--navy);font-size:13px;font-weight:700;padding:13px;border-radius:2px;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;transition:opacity 0.2s;}
+.form-submit:hover{opacity:0.88;}
+.modal-footer{padding:14px 28px;background:var(--cream);border-top:1px solid var(--bd);font-size:11px;color:var(--tf);}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <span class="nav-the">T H E</span>
+    <span class="nav-name">Unfinished</span>
+  </div>
+  <div class="nav-tag">IFA PARTNER PROGRAMME</div>
+  <div class="nav-links">
+    <a onclick="smooth('how-it-works')">How It Works</a>
+    <a onclick="smooth('two-layer')">Two-Layer Architecture</a>
+    <a onclick="smooth('pricing-sec')">Pricing</a>
+    <a onclick="smooth('tier-sec')">Tier 2 & 3</a>
+  </div>
+  <div class="nav-cta" onclick="openModal()">Request a Demo Evaluation</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-tag">For IFAs & Independent Advisors</div>
+      <h1>Institutional-grade<br>evaluation.<br><em>Your brand. Your clients.</em></h1>
+      <div class="hero-rule"></div>
+      <p class="hero-sub">The evaluation capability that private banks and family offices have always had — AI-powered, independently verified, delivered under your name. Give your clients a quality of analysis they have never seen before. Without building it yourself.</p>
+      <div class="hero-ctas">
+        <div class="btn-teal" onclick="openModal()">Request a Demo Evaluation</div>
+        <div class="btn-ghost" onclick="smooth('how-it-works')">See How It Works →</div>
+      </div>
+      <div class="hero-chips">
+        <span class="chip">55-factor framework</span>
+        <span class="chip">AI-powered · Human-verified</span>
+        <span class="chip">Your brand on every output</span>
+        <span class="chip">₹25,000 / year</span>
+      </div>
+    </div>
+
+    <!-- LIVE TERMINAL -->
+    <div class="hero-right">
+      <div class="terminal">
+        <div class="terminal-bar">
+          <div class="t-dot red"></div>
+          <div class="t-dot yellow"></div>
+          <div class="t-dot green"></div>
+          <span class="t-title">CAS_PARSER · LIVE</span>
+        </div>
+        <div class="terminal-body" id="terminal-body">
+          <div class="t-line"><span class="t-prompt">›</span><span class="t-cmd">parse_cas("Ketan_Gupta_CAS.pdf")</span></div>
+          <div class="t-line t-out"><span class="t-prompt"> </span><span>Reading CAMS + KFintech consolidated statement...</span></div>
+          <div class="t-line t-ok" id="tl-1" style="display:none"><span class="t-prompt"> </span><span>✓ 16 folios extracted · 847 transactions · Feb 2026</span></div>
+          <div class="t-line t-out" id="tl-2" style="display:none"><span class="t-prompt"> </span><span>Running 55-factor evaluation engine...</span></div>
+          <div class="t-line" id="tl-3" style="display:none"><span class="t-prompt"> </span><span class="t-warn">⚠ Cost Architecture: 5 Large Cap funds with 73% overlap</span></div>
+          <div class="t-line" id="tl-4" style="display:none"><span class="t-prompt"> </span><span class="t-warn">⚠ Portfolio Structure: 97% equity · zero debt buffer</span></div>
+          <div class="t-line" id="tl-5" style="display:none"><span class="t-prompt"> </span><span class="t-ok">✓ Cost Architecture: A+ · 100% Direct plans · ₹0 trail</span></div>
+          <div class="t-line" id="tl-6" style="display:none"><span class="t-prompt"> </span><span class="t-out">Fetching live NAV data · benchmark comparison · peer ranking...</span></div>
+          <div class="t-line" id="tl-7" style="display:none"><span class="t-prompt"> </span><span class="t-ok">✓ Analysis complete · Overall Grade: <span class="t-val">B</span> · 8 action items</span></div>
+          <div class="t-line" id="tl-8" style="display:none"><span class="t-prompt"> </span><span class="t-out">Generating Layer 1 advisor diagnostic...</span></div>
+          <div class="t-line" id="tl-9" style="display:none"><span class="t-prompt"> </span><span class="t-ok">✓ Layer 1 ready · Generating Layer 2 client summary...</span></div>
+          <div class="t-line" id="tl-10" style="display:none"><span class="t-prompt"> </span><span class="t-ok">✓ Layer 2 ready · Generating 6-asset communication toolkit...</span></div>
+          <div class="t-line" id="tl-11" style="display:none"><span class="t-prompt">›</span><span class="t-cmd">delivery_status()</span></div>
+          <div class="t-line" id="tl-12" style="display:none"><span class="t-prompt"> </span><span class="t-ok">✓ <span class="t-val">Ready for advisor review</span> · 48h from data receipt</span></div>
+          <div class="t-line" id="tl-cursor" style="display:none"><span class="t-prompt">›</span><span class="t-cursor"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE PROPS -->
+<section class="section s-navyC">
+  <div class="inner">
+    <div class="stag">Why Partner With The Unfinished</div>
+    <h2 class="h2 h2-white">What changes for your practice<br>from Day 1.</h2>
+    <div class="vp-grid">
+      <div class="vp-cell">
+        <div class="vp-icon">🏛</div>
+        <div class="vp-title">Institutional depth. No institutional cost.</div>
+        <div class="vp-body">The evaluation capability that Kotak Private Banking and Julius Baer use internally — now available to your practice. Without the team, the tech investment, or the conflict of interest.</div>
+      </div>
+      <div class="vp-cell">
+        <div class="vp-icon">🏷</div>
+        <div class="vp-title">Your name on every output.</div>
+        <div class="vp-body">Every Layer 1 diagnostic and Layer 2 client summary carries your branding. Your client sees your practice, your name. The Unfinished works behind the scenes.</div>
+      </div>
+      <div class="vp-cell">
+        <div class="vp-icon">🔒</div>
+        <div class="vp-title">Zero conflict. Full trust.</div>
+        <div class="vp-body">The Unfinished holds no distribution license. Earns zero commissions. Has no products to sell. The evaluation is structurally independent — which makes you structurally trustworthy.</div>
+      </div>
+      <div class="vp-cell">
+        <div class="vp-icon">⚡</div>
+        <div class="vp-title">48-hour turnaround.</div>
+        <div class="vp-body">Upload client data. Our AI pipeline parses, enriches, and evaluates across all 55 factors. Human analyst verifies every finding. Report delivered in 48 hours. Under 30 minutes of your time per client cycle.</div>
+      </div>
+      <div class="vp-cell">
+        <div class="vp-icon">🔌</div>
+        <div class="vp-title">Portal upload or API.</div>
+        <div class="vp-body">Send clients a secure one-time upload link. Or if you already have structured data, connect via REST API with webhook callbacks. Evaluations at scale — no manual data entry.</div>
+      </div>
+      <div class="vp-cell">
+        <div class="vp-icon">📊</div>
+        <div class="vp-title">Six communication assets per client.</div>
+        <div class="vp-body">WhatsApp message, client email, 1-page briefing PDF, meeting agenda, action summary card, quarterly update note — all generated automatically. Ready to send in minutes.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TWO LAYER ARCHITECTURE -->
+<section class="section s-navy" id="two-layer">
+  <div class="inner">
+    <div class="stag">The Architecture</div>
+    <h2 class="h2 h2-white">Two layers. Same data.<br>Two different conversations.</h2>
+    <p class="body-t body-white">Every evaluation produces two outputs — one for you, one for your client. You review the full picture privately first. Then you deliver the client summary in your voice, through whichever channel works for your relationship.</p>
+    <div class="layer-grid">
+      <div class="layer-card l1">
+        <div class="layer-head">
+          <div class="layer-badge">LAYER 1 — ADVISOR ONLY</div>
+        </div>
+        <div class="layer-label" style="padding:14px 24px 0;font-family:'Cormorant Garamond',serif;font-size:18px;color:white;">Full Diagnostic</div>
+        <div class="layer-body">
+          <div class="layer-item"><div class="li-dot"></div><div class="li-text"><strong>Complete 55-factor findings</strong> — every grade, every observation, including findings that require a difficult conversation.</div></div>
+          <div class="layer-item"><div class="li-dot"></div><div class="li-text"><strong>Advisor accountability data</strong> — benchmark drift, churn signals, overlap patterns. Data, not accusation.</div></div>
+          <div class="layer-item"><div class="li-dot"></div><div class="li-text"><strong>Talking points for each finding</strong> — tested language to present findings constructively. You walk in prepared.</div></div>
+          <div class="layer-item"><div class="li-dot"></div><div class="li-text"><strong>Prioritised action register</strong> — what to fix, in what order, with estimated impact. You decide what to lead with.</div></div>
+        </div>
+        <div class="layer-lock">⚠ NOT FOR CLIENT DISTRIBUTION</div>
+      </div>
+      <div class="layer-card l2">
+        <div class="layer-head">
+          <div class="layer-badge">LAYER 2 — CLIENT FACING</div>
+        </div>
+        <div class="layer-label" style="padding:14px 24px 0;font-family:'Cormorant Garamond',serif;font-size:18px;color:white;">Your Client's Forward Plan</div>
+        <div class="layer-body">
+          <div class="layer-item"><div class="li-dot"></div><div class="li-text"><strong>Same factual data as Layer 1</strong> — grades, percentages, fund names. Locked. Cannot be edited.</div></div>
+          <div class="layer-item"><div class="li-dot"></div><div class="li-text"><strong>Framing shifts to forward</strong> — not "what went wrong" but "what we are fixing together." Same facts, constructive direction.</div></div>
+          <div class="layer-item"><div class="li-dot"></div><div class="li-text"><strong>Evaluation credibility section</strong> — explains independent evaluation to the client. Positions you as the advisor who commissioned it.</div></div>
+          <div class="layer-item"><div class="li-dot"></div><div class="li-text"><strong>Action register in client language</strong> — what to do, by when, and expected benefit. Client leaves with a clear plan.</div></div>
+        </div>
+        <div class="layer-lock">✓ DATA LOCKED · YOUR BRAND · YOUR VOICE</div>
+      </div>
+    </div>
+    <div style="margin-top:20px;background:rgba(58,189,200,0.06);border:1px solid rgba(58,189,200,0.15);border-radius:3px;padding:16px 20px;font-size:13px;color:rgba(255,255,255,0.45);line-height:1.7;">
+      <strong style="color:var(--tealL);">The data lock:</strong> All grades, percentages, and fund names in Layer 2 are pulled directly from the evaluation engine — they cannot be edited. Your client also has independent access to the original full report via The Unfinished's portal. This creates a trust backstop that keeps the process honest for everyone.
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section s-cream" id="how-it-works">
+  <div class="inner">
+    <div class="stag">How It Works</div>
+    <h2 class="h2 h2-navy">From client conversation<br>to delivered report — 6 steps.</h2>
+    <div style="margin-top:28px;">
+      <div class="step-nav">
+        <div class="step-tab active" onclick="goStep(1)">1 · INTAKE</div>
+        <div class="step-tab" onclick="goStep(2)">2 · DATA & API</div>
+        <div class="step-tab" onclick="goStep(3)">3 · AI ENGINE</div>
+        <div class="step-tab" onclick="goStep(4)">4 · LAYER 1</div>
+        <div class="step-tab" onclick="goStep(5)">5 · LAYER 2</div>
+        <div class="step-tab" onclick="goStep(6)">6 · TOOLKIT</div>
+      </div>
+
+      <!-- STEP 1 -->
+      <div class="step-panel active" id="step-1">
+        <div class="step-inner">
+          <div class="step-left">
+            <div>
+              <div class="step-num">STEP 1 OF 6</div>
+              <div class="step-title">Client Intake &<br>Scope Definition</div>
+              <div class="step-desc">You lead this conversation with your client using our intake form and scope framework. ~15 minutes. You run it your way.</div>
+            </div>
+            <div class="step-note">~15 minutes · Your conversation · Your style</div>
+          </div>
+          <div class="step-right">
+            <div style="font-size:12.5px;font-weight:600;color:var(--navy);margin-bottom:14px;">What happens at intake:</div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;gap:10px;align-items:flex-start;background:white;border:1px solid var(--bd);border-radius:3px;padding:10px 12px;">
+                <div style="width:22px;height:22px;border-radius:50%;background:var(--tealL);color:var(--navy);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">1</div>
+                <div><div style="font-size:12px;font-weight:600;color:var(--navy);">Define scope</div><div style="font-size:11.5px;color:var(--tm);">MF only, or all 8 asset categories. Fixed at intake and signed off.</div></div>
+              </div>
+              <div style="display:flex;gap:10px;align-items:flex-start;background:white;border:1px solid var(--bd);border-radius:3px;padding:10px 12px;">
+                <div style="width:22px;height:22px;border-radius:50%;background:var(--tealL);color:var(--navy);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">2</div>
+                <div><div style="font-size:12px;font-weight:600;color:var(--navy);">Set context</div><div style="font-size:11.5px;color:var(--tm);">Retirement horizon, goals, risk appetite, known concerns. Grounds the evaluation in the client's life.</div></div>
+              </div>
+              <div style="display:flex;gap:10px;align-items:flex-start;background:white;border:1px solid var(--bd);border-radius:3px;padding:10px 12px;">
+                <div style="width:22px;height:22px;border-radius:50%;background:var(--gold);color:var(--navy);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">✓</div>
+                <div><div style="font-size:12px;font-weight:600;color:var(--navy);">Data consent signed</div><div style="font-size:11.5px;color:var(--tm);">Clear consent form before any document is shared. Client knows exactly what's being analysed.</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="step-nav-btns"><span></span><span class="s-next" onclick="goStep(2)">Next: Data & API <span>→</span></span></div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step-panel" id="step-2">
+        <div class="step-inner">
+          <div class="step-left">
+            <div>
+              <div class="step-num">STEP 2 OF 6</div>
+              <div class="step-title">Data Ingestion —<br>Portal or API</div>
+              <div class="step-desc">Client uploads via secure portal link — or you push structured data via REST API. Our parser handles the rest automatically.</div>
+            </div>
+            <div class="step-note">Encrypted · Auto-parsed · 48h to delivery</div>
+          </div>
+          <div class="step-right">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
+              <div style="background:white;border:1.5px dashed var(--tealL);border-radius:4px;padding:14px;">
+                <div style="font-size:10px;font-weight:700;color:var(--tealL);letter-spacing:2px;margin-bottom:8px;">PORTAL UPLOAD</div>
+                <div style="font-size:24px;text-align:center;margin-bottom:6px;">⬆</div>
+                <div style="font-size:11px;color:var(--navy);font-weight:600;margin-bottom:4px;">One-time secure link to client</div>
+                <div style="font-size:10.5px;color:var(--tm);">Client attaches CAS, demat, insurance statements. Auto-parsed on receipt.</div>
+                <div style="margin-top:8px;font-size:10px;color:var(--tf);">PDF · XLS · CSV · AES-256 encrypted</div>
+              </div>
+              <div style="background:white;border:1.5px dashed var(--gold);border-radius:4px;padding:14px;">
+                <div style="font-size:10px;font-weight:700;color:var(--gold);letter-spacing:2px;margin-bottom:8px;">API INTEGRATION</div>
+                <div style="font-size:24px;text-align:center;margin-bottom:6px;">⚡</div>
+                <div style="font-size:11px;color:var(--navy);font-weight:600;margin-bottom:4px;">Connect your existing platform</div>
+                <div style="font-size:10.5px;color:var(--tm);">Push structured data from your CRM. Trigger evaluations programmatically at scale.</div>
+                <div style="margin-top:8px;font-size:10px;color:var(--tf);">REST API · JSON · Webhook callbacks</div>
+              </div>
+            </div>
+            <!-- Parse output preview -->
+            <div class="parse-demo">
+              <div class="parse-bar">
+                <div class="parse-dots"><div class="parse-dot" style="background:#FF5F57"></div><div class="parse-dot" style="background:#FEBC2E"></div><div class="parse-dot" style="background:#28C840"></div></div>
+                <span style="font-size:10px;color:rgba(255,255,255,0.3);margin-left:8px;letter-spacing:1px;">PARSED OUTPUT · STRUCTURED JSON</span>
+              </div>
+              <div class="parse-body">
+                <div class="pl"><span class="p-tag">{</span></div>
+                <div class="pl" style="padding-left:14px;"><span class="p-key">"client"</span><span class="p-sep">: </span><span class="p-str">"Ketan Gupta"</span><span class="p-sep">,</span></div>
+                <div class="pl" style="padding-left:14px;"><span class="p-key">"folios"</span><span class="p-sep">: </span><span class="p-num">16</span><span class="p-sep">,</span></div>
+                <div class="pl" style="padding-left:14px;"><span class="p-key">"transactions"</span><span class="p-sep">: </span><span class="p-num">847</span><span class="p-sep">,</span></div>
+                <div class="pl" style="padding-left:14px;"><span class="p-key">"aum_inr"</span><span class="p-sep">: </span><span class="p-num">7380000</span><span class="p-sep">,</span></div>
+                <div class="pl" style="padding-left:14px;"><span class="p-key">"direct_plans"</span><span class="p-sep">: </span><span class="p-val">100</span><span class="p-sep">,</span></div>
+                <div class="pl" style="padding-left:14px;"><span class="p-key">"overlap_flags"</span><span class="p-sep">: [</span><span class="p-str">"HDFC Bank"</span><span class="p-sep">, </span><span class="p-str">"Reliance"</span><span class="p-sep">, +3]</span></div>
+                <div class="pl"><span class="p-tag">}</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="step-nav-btns"><span class="s-back" onclick="goStep(1)">← Back</span><span class="s-next" onclick="goStep(3)">Next: AI Engine <span>→</span></span></div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step-panel" id="step-3">
+        <div class="step-inner">
+          <div class="step-left">
+            <div>
+              <div class="step-num">STEP 3 OF 6</div>
+              <div class="step-title">AI Engine Runs —<br>So You Don't Have To</div>
+              <div class="step-desc">55-factor evaluation runs automatically. Live data enrichment. Human analyst verifies every finding before delivery.</div>
+            </div>
+            <div class="step-note">AI-powered · Human-verified · 48 hours</div>
+          </div>
+          <div class="step-right">
+            <div style="font-size:11.5px;font-weight:600;color:var(--navy);margin-bottom:10px;">The 5-stage evaluation pipeline:</div>
+            <div class="pipeline">
+              <div class="pipe-step dark"><div class="pipe-icon">📥</div><div class="pipe-label">INGEST</div><div class="pipe-sub">CAS parsed via portal or API</div></div>
+              <div class="pipe-arrow">›</div>
+              <div class="pipe-step d2"><div class="pipe-icon">🔍</div><div class="pipe-label">ENRICH</div><div class="pipe-sub">Live NAV, benchmark, peer data</div></div>
+              <div class="pipe-arrow">›</div>
+              <div class="pipe-step d3"><div class="pipe-icon">⚙️</div><div class="pipe-label">SCORE</div><div class="pipe-sub">55 factors graded A–D</div></div>
+              <div class="pipe-arrow">›</div>
+              <div class="pipe-step d4"><div class="pipe-icon">👁</div><div class="pipe-label">VERIFY</div><div class="pipe-sub">Senior analyst reviews all findings</div></div>
+              <div class="pipe-arrow">›</div>
+              <div class="pipe-step highlight"><div class="pipe-icon">📤</div><div class="pipe-label" style="color:var(--tealL);">DELIVER</div><div class="pipe-sub" style="color:var(--tm);">Layer 1 to you first</div></div>
+            </div>
+            <div style="font-size:11px;color:var(--tm);margin-top:12px;margin-bottom:8px;">Tap any category to see what's evaluated inside:</div>
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <div class="facc" onclick="toggleFacc(this)" style="background:white;border:1px solid var(--bd);border-radius:3px;border-left:3px solid var(--gold);cursor:pointer;user-select:none;"><div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;"><div><span style="font-size:11px;font-weight:600;color:var(--navy);">Cost Architecture</span><span style="font-size:10px;color:var(--tf);margin-left:8px;">8 factors</span></div><span class="facc-arr" style="font-size:10px;color:var(--gold);transition:transform 0.25s;display:inline-block;">▼</span></div><div class="facc-body" style="display:none;padding:0 12px 11px;"><div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;border-top:1px solid var(--bd);padding-top:8px;"><span class="ftag">Expense ratio audit</span><span class="ftag">Direct vs Regular plan</span><span class="ftag">Trail commission leakage</span><span class="ftag">Transaction cost analysis</span><span class="ftag">Total cost of ownership</span><span class="ftag">Benchmark cost comparison</span><span class="ftag">Platform fee assessment</span><span class="ftag">AMC relationship mapping</span></div></div></div>
+              <div class="facc" onclick="toggleFacc(this)" style="background:white;border:1px solid var(--bd);border-radius:3px;border-left:3px solid var(--tealL);cursor:pointer;user-select:none;"><div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;"><div><span style="font-size:11px;font-weight:600;color:var(--navy);">Portfolio Structure</span><span style="font-size:10px;color:var(--tf);margin-left:8px;">7 factors</span></div><span class="facc-arr" style="font-size:10px;color:var(--tealL);transition:transform 0.25s;display:inline-block;">▼</span></div><div class="facc-body" style="display:none;padding:0 12px 11px;"><div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;border-top:1px solid var(--bd);padding-top:8px;"><span class="ftag">Asset allocation review</span><span class="ftag">Equity-debt balance</span><span class="ftag">Geographic concentration</span><span class="ftag">Market cap distribution</span><span class="ftag">Liquidity assessment</span><span class="ftag">Sector exposure</span><span class="ftag">Drift tracking</span></div></div></div>
+              <div class="facc" onclick="toggleFacc(this)" style="background:white;border:1px solid var(--bd);border-radius:3px;border-left:3px solid var(--amber);cursor:pointer;user-select:none;"><div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;"><div><span style="font-size:11px;font-weight:600;color:var(--navy);">Overlap & Redundancy</span><span style="font-size:10px;color:var(--tf);margin-left:8px;">5 factors</span></div><span class="facc-arr" style="font-size:10px;color:var(--amber);transition:transform 0.25s;display:inline-block;">▼</span></div><div class="facc-body" style="display:none;padding:0 12px 11px;"><div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;border-top:1px solid var(--bd);padding-top:8px;"><span class="ftag">Fund-to-fund stock overlap</span><span class="ftag">MF-to-equity overlap</span><span class="ftag">Sector concentration</span><span class="ftag">Effective unique positions</span><span class="ftag">TER cost of redundancy</span></div></div></div>
+              <div class="facc" onclick="toggleFacc(this)" style="background:white;border:1px solid var(--bd);border-radius:3px;border-left:3px solid var(--tealL);cursor:pointer;user-select:none;"><div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;"><div><span style="font-size:11px;font-weight:600;color:var(--navy);">Advisor Quality</span><span style="font-size:9px;color:var(--tealL);margin-left:6px;font-weight:600;">★ Human</span><span style="font-size:10px;color:var(--tf);margin-left:8px;">8 factors</span></div><span class="facc-arr" style="font-size:10px;color:var(--tealL);transition:transform 0.25s;display:inline-block;">▼</span></div><div class="facc-body" style="display:none;padding:0 12px 11px;"><div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;border-top:1px solid var(--bd);padding-top:8px;"><span class="ftag">Benchmark performance</span><span class="ftag">Fund selection quality</span><span class="ftag">Churn patterns</span><span class="ftag">Commission signals</span><span class="ftag">Relationship documentation</span><span class="ftag">Peer comparison</span><span class="ftag">Alpha generation</span><span class="ftag">Consistency score</span></div></div></div>
+              <div class="facc" onclick="toggleFacc(this)" style="background:white;border:1px solid var(--bd);border-radius:3px;border-left:3px solid var(--red);cursor:pointer;user-select:none;"><div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;"><div><span style="font-size:11px;font-weight:600;color:var(--navy);">Risk Calibration</span><span style="font-size:10px;color:var(--tf);margin-left:8px;">7 factors</span></div><span class="facc-arr" style="font-size:10px;color:var(--red);transition:transform 0.25s;display:inline-block;">▼</span></div><div class="facc-body" style="display:none;padding:0 12px 11px;"><div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;border-top:1px solid var(--bd);padding-top:8px;"><span class="ftag">Volatility vs return</span><span class="ftag">Drawdown history</span><span class="ftag">Liquidity mismatch</span><span class="ftag">Concentration risk</span><span class="ftag">Sequence of returns</span><span class="ftag">Behavioural risk</span><span class="ftag">Stress test score</span></div></div></div>
+              <div class="facc" onclick="toggleFacc(this)" style="background:white;border:1px solid var(--bd);border-radius:3px;border-left:3px solid var(--green);cursor:pointer;user-select:none;"><div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;"><div><span style="font-size:11px;font-weight:600;color:var(--navy);">Goal Alignment</span><span style="font-size:10px;color:var(--tf);margin-left:8px;">8 factors</span></div><span class="facc-arr" style="font-size:10px;color:var(--green);transition:transform 0.25s;display:inline-block;">▼</span></div><div class="facc-body" style="display:none;padding:0 12px 11px;"><div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;border-top:1px solid var(--bd);padding-top:8px;"><span class="ftag">Corpus sufficiency</span><span class="ftag">SIP sustainability</span><span class="ftag">Withdrawal sustainability</span><span class="ftag">Goal-corpus mapping</span><span class="ftag">Retirement readiness</span><span class="ftag">Education planning</span><span class="ftag">Liquidity events</span><span class="ftag">Inflation adjustment</span></div></div></div>
+              <div class="facc" onclick="toggleFacc(this)" style="background:white;border:1px solid var(--bd);border-radius:3px;border-left:3px solid var(--tealL);cursor:pointer;user-select:none;"><div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;"><div><span style="font-size:11px;font-weight:600;color:var(--navy);">Insurance & Protection</span><span style="font-size:9px;color:var(--tealL);margin-left:6px;font-weight:600;">★ Human</span><span style="font-size:10px;color:var(--tf);margin-left:8px;">7 factors</span></div><span class="facc-arr" style="font-size:10px;color:var(--tealL);transition:transform 0.25s;display:inline-block;">▼</span></div><div class="facc-body" style="display:none;padding:0 12px 11px;"><div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;border-top:1px solid var(--bd);padding-top:8px;"><span class="ftag">Life cover adequacy</span><span class="ftag">Health cover assessment</span><span class="ftag">Critical illness cover</span><span class="ftag">Liability coverage</span><span class="ftag">ULIP analysis</span><span class="ftag">Premium efficiency</span><span class="ftag">Nominee structure</span></div></div></div>
+              <div class="facc" onclick="toggleFacc(this)" style="background:white;border:1px solid var(--bd);border-radius:3px;border-left:3px solid var(--tealL);cursor:pointer;user-select:none;"><div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;"><div><span style="font-size:11px;font-weight:600;color:var(--navy);">Estate & Legal</span><span style="font-size:9px;color:var(--tealL);margin-left:6px;font-weight:600;">★ Human</span><span style="font-size:10px;color:var(--tf);margin-left:8px;">5 factors</span></div><span class="facc-arr" style="font-size:10px;color:var(--tealL);transition:transform 0.25s;display:inline-block;">▼</span></div><div class="facc-body" style="display:none;padding:0 12px 11px;"><div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;border-top:1px solid var(--bd);padding-top:8px;"><span class="ftag">Will status</span><span class="ftag">Nomination completeness</span><span class="ftag">Joint holding structure</span><span class="ftag">Trust / HUF optimisation</span><span class="ftag">Succession planning</span></div></div></div>
+            </div>
+            <div style="margin-top:8px;font-size:10.5px;color:var(--tf);">★ Human — requires analyst judgment, not just data processing</div>
+          </div>
+        </div>
+        <div class="step-nav-btns"><span class="s-back" onclick="goStep(2)">← Back</span><span class="s-next" onclick="goStep(4)">Next: Layer 1 <span>→</span></span></div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="step-panel" id="step-4">
+        <div class="step-inner">
+          <div class="step-left" style="background:#1A0808;border-top:3px solid var(--amber);">
+            <div>
+              <div class="step-num" style="color:#D09090;">STEP 4 OF 6 · ADVISOR ONLY</div>
+              <div class="step-title">Layer 1 —<br>Your Full Diagnostic</div>
+              <div class="step-desc">You receive the complete, unfiltered evaluation first. Private to you. Review, prepare your position, decide how to sequence the conversation.</div>
+            </div>
+            <div style="font-size:11px;color:var(--amber);font-style:italic;border:1px solid rgba(176,120,48,0.3);padding:8px 12px;border-radius:2px;background:rgba(176,120,48,0.05);">⚠ Not for client distribution</div>
+          </div>
+          <div class="step-right">
+            <div style="font-size:12.5px;font-weight:600;color:var(--navy);margin-bottom:14px;">What Layer 1 contains — for your eyes only:</div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="background:white;border:1px solid var(--bd);border-radius:3px;padding:12px 14px;border-left:2px solid var(--amber);"><div style="font-size:11.5px;font-weight:600;color:var(--navy);margin-bottom:3px;">Complete 55-factor findings</div><div style="font-size:11.5px;color:var(--tm);">Every factor graded. Every observation documented. Including findings that implicate past decisions — framed as data, not accusation.</div></div>
+              <div style="background:white;border:1px solid var(--bd);border-radius:3px;padding:12px 14px;border-left:2px solid var(--amber);"><div style="font-size:11.5px;font-weight:600;color:var(--navy);margin-bottom:3px;">Advisor accountability observations</div><div style="font-size:11.5px;color:var(--tm);">Churn signals, benchmark drift, overlap patterns. Written to help you prepare responses, not to create conflict.</div></div>
+              <div style="background:white;border:1px solid var(--bd);border-radius:3px;padding:12px 14px;border-left:2px solid var(--gold);"><div style="font-size:11.5px;font-weight:600;color:var(--navy);margin-bottom:3px;">💡 Talking points for each finding</div><div style="font-size:11.5px;color:var(--tm);">Suggested framing for the client conversation — tested language that presents findings constructively.</div></div>
+              <div style="background:white;border:1px solid var(--bd);border-radius:3px;padding:12px 14px;border-left:2px solid var(--tealL);"><div style="font-size:11.5px;font-weight:600;color:var(--navy);margin-bottom:3px;">Prioritised action register with sequencing</div><div style="font-size:11.5px;color:var(--tm);">What to fix, in what order, with estimated client impact. You decide which actions to lead with.</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="step-nav-btns"><span class="s-back" onclick="goStep(3)">← Back</span><span class="s-next" onclick="goStep(5)">Next: Layer 2 <span>→</span></span></div>
+      </div>
+
+      <!-- STEP 5 -->
+      <div class="step-panel" id="step-5">
+        <div class="step-inner">
+          <div class="step-left" style="background:var(--navyC);border-top:3px solid var(--gold);">
+            <div>
+              <div class="step-num">STEP 5 OF 6 · CLIENT FACING</div>
+              <div class="step-title">Layer 2 —<br>Your Client's Forward Plan</div>
+              <div class="step-desc">Same factual data as Layer 1 — locked, immutable. Framing shifts entirely. Not what went wrong. What we are fixing together.</div>
+            </div>
+            <div class="step-note">Data locked · Your name on it · Your voice</div>
+          </div>
+          <div class="step-right">
+            <div style="font-size:12.5px;font-weight:600;color:var(--navy);margin-bottom:14px;">What Layer 2 contains — and what makes it different:</div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="background:white;border:1px solid var(--bd);border-radius:3px;padding:12px 14px;border-left:2px solid var(--gold);"><div style="font-size:11.5px;font-weight:600;color:var(--navy);margin-bottom:3px;">Factual findings — forward framed</div><div style="font-size:11.5px;color:var(--tm);">Same grades and numbers as Layer 1. Language reframed: "Your cost discipline is exceptional" and "Here is what we are streamlining" — same facts, constructive direction.</div></div>
+              <div style="background:white;border:1px solid var(--bd);border-radius:3px;padding:12px 14px;border-left:2px solid var(--gold);"><div style="font-size:11.5px;font-weight:600;color:var(--navy);margin-bottom:3px;">Evaluation credibility section</div><div style="font-size:11.5px;color:var(--tm);">Explains independent evaluation to the client — 55 factors, zero commissions, no distribution license. Positions you as the advisor who commissioned this.</div></div>
+              <div style="background:white;border:1px solid var(--bd);border-radius:3px;padding:12px 14px;border-left:2px solid var(--green);"><div style="font-size:11.5px;font-weight:600;color:var(--navy);margin-bottom:3px;">Action register — client language</div><div style="font-size:11.5px;color:var(--tm);">What to do, by when, and the expected benefit. Written for a non-specialist. Client leaves with a clear, prioritised plan.</div></div>
+              <div style="background:rgba(44,95,110,0.05);border:1px solid rgba(44,95,110,0.18);border-radius:3px;padding:12px 14px;font-size:12px;color:var(--tm);">
+                <strong style="color:var(--navy);">The data lock:</strong> All grades and fund names are pulled directly from the evaluation engine — cannot be edited. Your client also has independent access to verify. This keeps the process honest for everyone.
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="step-nav-btns"><span class="s-back" onclick="goStep(4)">← Back</span><span class="s-next" onclick="goStep(6)">Next: Toolkit <span>→</span></span></div>
+      </div>
+
+      <!-- STEP 6 -->
+      <div class="step-panel" id="step-6">
+        <div class="step-inner">
+          <div class="step-left" style="border-top:3px solid var(--tealL);">
+            <div>
+              <div class="step-num" style="color:var(--tealL);">STEP 6 OF 6</div>
+              <div class="step-title">Multi-Modal<br>Communication Toolkit</div>
+              <div class="step-desc">Six communication assets — auto-generated the moment the evaluation is complete. Ready to use. Under 30 minutes per client cycle.</div>
+            </div>
+            <div class="step-note" style="color:var(--tealL);">Findings locked · Your voice · Your brand</div>
+          </div>
+          <div class="step-right">
+            <div style="font-size:12.5px;font-weight:600;color:var(--navy);margin-bottom:12px;">Six assets — one for every channel:</div>
+            <div class="toolkit-grid">
+              <div class="tk-card">
+                <div class="tk-head">
+                  <svg viewBox="0 0 24 24" width="18" height="18" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.37 5.07L2 22l5.07-1.35C8.44 21.51 10.18 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z" fill="#25D366"/><path d="M17 14.9c-.2.6-1.2 1.1-1.6 1.2-.4.1-.9.1-1.4-.1-.5-.2-1-.4-1.8-.8-2.9-1.3-4.7-4.2-4.9-4.4-.1-.2-1-1.3-1-2.5s.6-1.8.9-2c.2-.2.5-.3.7-.3h.5c.2 0 .4.1.5.4.2.5.7 1.8.8 1.9.1.1.1.3 0 .4-.1.2-.1.3-.3.4-.1.1-.3.3-.4.4-.1.1-.2.3-.1.5.5.9 1.1 1.7 1.9 2.4.8.6 1.6 1 2.1 1.2.2.1.4 0 .5-.1.2-.2.5-.6.7-.8.2-.2.3-.2.5-.1l1.6.8c.2.1.3.2.4.4.1.2 0 .7-.2 1.3z" fill="white"/></svg>
+                  <span class="tk-label" style="color:#25D366;">WHATSAPP</span>
+                </div>
+                <div class="tk-body">150 words. One finding, one implication, one CTA. Sent Monday, meeting booked by Wednesday.</div>
+              </div>
+              <div class="tk-card">
+                <div class="tk-head">
+                  <svg viewBox="0 0 24 24" width="18" height="18"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 010 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" fill="#EA4335"/></svg>
+                  <span class="tk-label" style="color:#EA4335;">CLIENT EMAIL</span>
+                </div>
+                <div class="tk-body">300–500 words. Personalised intro, 3 key findings as opportunities, call to action for a meeting.</div>
+              </div>
+              <div class="tk-card">
+                <div class="tk-head">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none"><rect width="24" height="24" rx="3" fill="#E74C3C"/><path d="M7 6h10v12H7V6z" fill="white" opacity="0.9"/><path d="M9 10h6M9 12.5h6M9 15h4" stroke="#E74C3C" stroke-width="1.2" stroke-linecap="round"/><path d="M14 6l3 3h-3V6z" fill="#E74C3C"/></svg>
+                  <span class="tk-label" style="color:var(--red);">1-PAGE PDF</span>
+                </div>
+                <div class="tk-body">Top 5 findings, grade, 3 priority actions. Sent before the review meeting so the client arrives prepared.</div>
+              </div>
+              <div class="tk-card">
+                <div class="tk-head">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none"><rect x="2" y="4" width="20" height="17" rx="2" fill="#4285F4"/><rect x="2" y="4" width="20" height="5" rx="2" fill="#3367D6"/><circle cx="7" cy="15" r="1.5" fill="white"/><circle cx="12" cy="15" r="1.5" fill="white"/><circle cx="17" cy="15" r="1.5" fill="white"/></svg>
+                  <span class="tk-label" style="color:#4285F4;">MEETING AGENDA</span>
+                </div>
+                <div class="tk-body">Findings ranked by priority with suggested talking points. You walk in prepared, never scrambling.</div>
+              </div>
+              <div class="tk-card">
+                <div class="tk-head">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none"><rect x="2" y="4" width="20" height="16" rx="2" fill="var(--navy)"/><path d="M6 8h12M6 12h8M6 16h5" stroke="var(--goldP)" stroke-width="1.4" stroke-linecap="round"/><circle cx="18" cy="15" r="3" fill="var(--gold)"/><path d="M17 15l.8.8 1.5-1.5" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="tk-label" style="color:var(--amber);">ACTION CARD</span>
+                </div>
+                <div class="tk-body">Prioritised actions with timelines and expected impact. Client takes this away as a record of commitment.</div>
+              </div>
+              <div class="tk-card">
+                <div class="tk-head">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none"><circle cx="12" cy="12" r="10" stroke="var(--tealL)" stroke-width="1.5"/><path d="M12 7v5l3 3" stroke="var(--tealL)" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  <span class="tk-label" style="color:var(--tealL);">QUARTERLY UPDATE</span>
+                </div>
+                <div class="tk-body">Drift, new flags, completed actions since last evaluation. Keeps engagement alive between annual cycles.</div>
+              </div>
+            </div>
+            <div style="margin-top:14px;background:var(--navy);border-radius:3px;padding:12px 16px;display:flex;gap:14px;align-items:center;">
+              <div style="font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--goldP);flex-shrink:0;">&lt;30</div>
+              <div style="font-size:12px;color:rgba(255,255,255,0.45);line-height:1.6;">Minutes per client cycle. 15 clients = 60–90 hours saved annually. No additional headcount.</div>
+            </div>
+          </div>
+        </div>
+        <div class="step-nav-btns"><span class="s-back" onclick="goStep(5)">← Back</span><span class="s-next" onclick="smooth('pricing-sec')">See Pricing <span>→</span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIER 2/3 SECTION -->
+<section class="section s-navyC" id="tier-sec">
+  <div class="inner">
+    <div class="stag">Tier 2 & 3 India</div>
+    <h2 class="h2 h2-white">The IFA in Nashik is as important<br>as the IFA in Mumbai.</h2>
+    <p class="body-t body-white">India's wealth creation over the last decade has been disproportionately concentrated outside the four metros. The IFA in Surat, Ludhiana, or Coimbatore is often the most trusted financial professional the family knows — and the one most in need of institutional-grade tools. The Unfinished was built for that reality.</p>
+    <div class="stats-row">
+      <div class="stat"><div class="stat-val">₹1–5Cr</div><div class="stat-label">Typical family portfolio in Tier 2/3 city — growing rapidly</div></div>
+      <div class="stat"><div class="stat-val">1L+</div><div class="stat-label">Registered MFDs in India, most outside metros</div></div>
+      <div class="stat"><div class="stat-val">0</div><div class="stat-label">Boutique advisory firms in most Tier 2 cities</div></div>
+      <div class="stat"><div class="stat-val">48h</div><div class="stat-label">Delivery anywhere in India — no geography dependency</div></div>
+    </div>
+    <div class="city-grid" style="margin-top:20px;">
+      <div class="city-card"><div class="city-name">Pune</div><div class="city-tag">Maharashtra</div></div>
+      <div class="city-card"><div class="city-name">Surat</div><div class="city-tag">Gujarat</div></div>
+      <div class="city-card"><div class="city-name">Ludhiana</div><div class="city-tag">Punjab</div></div>
+      <div class="city-card"><div class="city-name">Nashik</div><div class="city-tag">Maharashtra</div></div>
+      <div class="city-card"><div class="city-name">Coimbatore</div><div class="city-tag">Tamil Nadu</div></div>
+      <div class="city-card"><div class="city-name">Jaipur</div><div class="city-tag">Rajasthan</div></div>
+      <div class="city-card"><div class="city-name">Indore</div><div class="city-tag">MP</div></div>
+      <div class="city-card"><div class="city-name">Bhubaneswar</div><div class="city-tag">Odisha</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section s-cream" id="pricing-sec">
+  <div class="inner">
+    <div class="stag stag-gold">Pricing</div>
+    <h2 class="h2 h2-navy">Start with a pilot.<br>Scale when you're convinced.</h2>
+    <p class="body-t">Three tiers — start with a pilot evaluation on one of your clients. No commitment until you've seen the output yourself. All tiers include the two-layer architecture and the full communication toolkit.</p>
+    <div class="price-grid">
+      <div class="price-card">
+        <div class="price-head">
+          <div class="price-tag">PILOT</div>
+          <div class="price-name">Single Evaluation</div>
+          <div class="price-amount">₹25,000</div>
+          <div class="price-period">per evaluation · no subscription</div>
+        </div>
+        <div class="price-body">
+          <div class="price-item">One full 55-factor evaluation for one client</div>
+          <div class="price-item">Layer 1 + Layer 2 + full toolkit</div>
+          <div class="price-item">Delivered in 48 hours</div>
+          <div class="price-item">No commitment to subscribe</div>
+          <div class="price-btn" onclick="openModal()">Request a Pilot →</div>
+        </div>
+      </div>
+      <div class="price-card featured">
+        <div class="price-head">
+          <div class="price-tag">ANNUAL SUBSCRIPTION</div>
+          <div class="price-name" style="color:white;">Your Evaluation Desk</div>
+          <div class="price-amount">₹25,000</div>
+          <div class="price-period" style="color:rgba(255,255,255,0.4);">per year · unlimited evaluations</div>
+        </div>
+        <div class="price-body" style="background:var(--navy);">
+          <div class="price-item" style="color:rgba(255,255,255,0.5);">Unlimited evaluations for your clients</div>
+          <div class="price-item" style="color:rgba(255,255,255,0.5);">Portal upload + API integration</div>
+          <div class="price-item" style="color:rgba(255,255,255,0.5);">Priority 48-hour turnaround</div>
+          <div class="price-item" style="color:rgba(255,255,255,0.5);">Quarterly monitoring alerts for enrolled clients</div>
+          <div class="price-item" style="color:rgba(255,255,255,0.5);">Your brand on all outputs</div>
+          <div class="price-btn">Subscribe →</div>
+        </div>
+      </div>
+      <div class="price-card">
+        <div class="price-head">
+          <div class="price-tag">PLATFORM</div>
+          <div class="price-name">White-Label API</div>
+          <div class="price-amount" style="font-size:22px;">Custom</div>
+          <div class="price-period">volume pricing · API access</div>
+        </div>
+        <div class="price-body">
+          <div class="price-item">REST API integration with your platform</div>
+          <div class="price-item">Webhook callbacks for evaluation status</div>
+          <div class="price-item">Bulk evaluation at scale</div>
+          <div class="price-item">Dedicated integration support</div>
+          <div class="price-btn" onclick="openModal()">Talk to Us →</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDEPENDENCE -->
+<section class="section s-navy">
+  <div class="inner">
+    <div class="stag">Why Independence Matters For You</div>
+    <h2 class="h2 h2-white">The evaluation is independent.<br>That makes you trustworthy.</h2>
+    <p class="body-t body-white">The Unfinished holds no distribution license. Earns zero commissions. Has no products to sell. When you commission an independent evaluation for your client, you are the advisor who brought in a third party to verify your own work. That is a rare and powerful signal.</p>
+    <div class="ind-row">
+      <div class="ind-cell"><div class="ind-icon">🚫</div><div class="ind-title">No Distribution License</div><div class="ind-body">We cannot sell any financial product to your client. Ever. Structurally — not aspirationally.</div></div>
+      <div class="ind-cell"><div class="ind-icon">₹0</div><div class="ind-title">Zero Commissions</div><div class="ind-body">We earn nothing from AMCs, brokers, or insurers. Our only revenue is the subscription fee you pay.</div></div>
+      <div class="ind-cell"><div class="ind-icon">🔒</div><div class="ind-title">Data Never Shared</div><div class="ind-body">Client data is used solely for the evaluation. Purged within 90 days of delivery. Never shared with any third party.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO CTA -->
+<section class="section s-cream">
+  <div class="inner">
+    <div class="demo-band">
+      <div class="demo-copy">
+        <div class="stag">Take the First Step</div>
+        <div class="demo-title">Nominate one client.<br>We'll run the evaluation free.</div>
+        <div class="demo-sub">Pick one of your clients with a mutual fund portfolio. We'll deliver a full evaluation — Layer 1 diagnostic and Layer 2 client summary — at no cost. See what the output looks like before you commit to anything.</div>
+      </div>
+      <div class="demo-cta-btn" onclick="openModal()">Request a Free Demo Evaluation →</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <span class="footer-the">T H E</span>
+    <span class="footer-name">Unfinished</span>
+  </div>
+  <div class="footer-links">
+    <a>Independent Wealth Evaluation</a>
+    <a><span class="__cf_email__" data-cfemail="2e464b4242416e5a464b5b40484740475d464b4a004740">[email&#160;protected]</span></a>
+  </div>
+  <div class="footer-right">IFA Partner Programme · Est. 2026</div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title">Request a Demo Evaluation</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.4);margin-top:4px;">Nominate one client. We'll deliver the full evaluation free.</div>
+      </div>
+      <div class="modal-close" onclick="closeModal()">×</div>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">YOUR NAME</label>
+        <input class="form-input" type="text" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">PRACTICE NAME</label>
+        <input class="form-input" type="text" placeholder="Your IFA / advisory practice name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">MOBILE / WHATSAPP</label>
+        <input class="form-input" type="tel" placeholder="+91 98765 43210">
+        <div class="form-note">We'll reach out on WhatsApp to schedule a 15-minute intro call.</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">CITY</label>
+        <input class="form-input" type="text" placeholder="Pune, Surat, Mumbai...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">APPROXIMATE CLIENT AUM</label>
+        <select class="form-select">
+          <option>Select range</option>
+          <option>Under ₹50L</option>
+          <option>₹50L – ₹2Cr</option>
+          <option>₹2Cr – ₹10Cr</option>
+          <option>Above ₹10Cr</option>
+        </select>
+        <div class="form-note">For the specific client you'd like to nominate for the demo.</div>
+      </div>
+      <button class="form-submit">Submit — We'll be in touch within 24 hours</button>
+    </div>
+    <div class="modal-footer">Zero commitment required. The demo evaluation is completely free. We'll walk you through the output on a call.</div>
+  </div>
+</div>
+
+<script>
+// ── Smooth scroll ──
+function smooth(id) {
+  setTimeout(() => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 60);
+}
+
+// ── Step tabs ──
+function goStep(n) {
+  document.querySelectorAll('.step-tab').forEach((t, i) => {
+    t.classList.toggle('active', i + 1 === n);
+  });
+  document.querySelectorAll('.step-panel').forEach((p, i) => {
+    p.classList.toggle('active', i + 1 === n);
+  });
+}
+
+// ── Factor accordion ──
+function toggleFacc(el) {
+  const body = el.querySelector('.facc-body');
+  const arr = el.querySelector('.facc-arr');
+  const isOpen = body.style.display !== 'none';
+  document.querySelectorAll('.facc').forEach(f => {
+    f.querySelector('.facc-body').style.display = 'none';
+    f.querySelector('.facc-arr').style.transform = '';
+  });
+  if (!isOpen) {
+    body.style.display = 'block';
+    arr.style.transform = 'rotate(180deg)';
+  }
+}
+
+// ── Terminal animation ──
+const lines = ['tl-1','tl-2','tl-3','tl-4','tl-5','tl-6','tl-7','tl-8','tl-9','tl-10','tl-11','tl-12','tl-cursor'];
+let idx = 0;
+function showNext() {
+  if (idx < lines.length) {
+    document.getElementById(lines[idx]).style.display = 'flex';
+    idx++;
+    setTimeout(showNext, idx < 3 ? 600 : idx < 7 ? 400 : 500);
+  }
+}
+setTimeout(showNext, 1200);
+
+// ── Modal ──
+function openModal() {
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+</script>
+</body>
+</html>
